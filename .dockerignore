@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+data
+.env*
+*.md
+Dockerfile
+compose.yaml
+.dockerignore
+.claude

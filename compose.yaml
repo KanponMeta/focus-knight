@@ -1,0 +1,16 @@
+services:
+  focus-knight:
+    build: .
+    image: focus-knight:latest
+    container_name: focus-knight
+    restart: unless-stopped
+    ports:
+      - "3010:3000" # 宿主 3000/3001 被其他项目占用，对外用 3010
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/game').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 15s
